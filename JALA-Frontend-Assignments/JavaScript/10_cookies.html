@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>JS Cookie Management</title>
+    <style>
+        body { font-family: sans-serif; margin: 40px; }
+        button { padding: 10px 15px; margin: 5px; cursor: pointer; }
+        .output { font-weight: bold; margin-top: 15px; color: #1e3a8a; }
+    </style>
+</head>
+<body>
+    <h2>JavaScript Cookie management</h2>
+    <p>Demonstrates setting, getting, and verifying browser cookies.</p>
+    
+    <button onclick="setAppCookie()">Set User Cookie</button>
+    <button onclick="getAppCookie()">Get User Cookie</button>
+    <button onclick="checkAppCookie()">Check User Cookie</button>
+    
+    <div class="output" id="output-log"></div>
+    
+    <script>
+        function setCookie(cname, cvalue, exdays) {
+            const d = new Date();
+            d.setTime(d.getTime() + (exdays * 24 * 60 * 60 * 1000));
+            let expires = "expires="+d.toUTCString();
+            document.cookie = cname + "=" + cvalue + ";" + expires + ";path=/";
+        }
+
+        function getCookie(cname) {
+            let name = cname + "=";
+            let decodedCookie = decodeURIComponent(document.cookie);
+            let ca = decodedCookie.split(';');
+            for(let i = 0; i < ca.length; i++) {
+                let c = ca[i];
+                while (c.charAt(0) == ' ') {
+                    c = c.substring(1);
+                }
+                if (c.indexOf(name) == 0) {
+                    return c.substring(name.length, c.length);
+                }
+            }
+            return "";
+        }
+
+        function setAppCookie() {
+            setCookie("username", "JunaidShaikh", 1);
+            document.getElementById("output-log").innerText = "Cookie 'username' set to 'JunaidShaikh' for 1 day.";
+        }
+
+        function getAppCookie() {
+            let user = getCookie("username");
+            if (user != "") {
+                document.getElementById("output-log").innerText = "Retrieved Cookie 'username': " + user;
+            } else {
+                document.getElementById("output-log").innerText = "Cookie 'username' not found.";
+            }
+        }
+
+        function checkAppCookie() {
+            let user = getCookie("username");
+            if (user != "") {
+                document.getElementById("output-log").innerText = "Cookie exists. Welcome back, " + user;
+            } else {
+                document.getElementById("output-log").innerText = "Cookie does not exist.";
+            }
+        }
+    </script>
+</body>
+</html>

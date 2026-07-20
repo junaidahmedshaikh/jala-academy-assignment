@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>JS JSON Object Access</title>
+    <style>
+        body { font-family: sans-serif; margin: 40px; }
+        .box { background: #fafafa; padding: 25px; border-radius: 8px; border: 1px solid #eaeaea; }
+    </style>
+</head>
+<body>
+    <h2>JSON Dot Notation Parsing</h2>
+    <div class="box" id="json-display"></div>
+    
+    <script>
+        // Declare JSON string
+        const jsonStr = '{"course": "Front-End", "duration": "1 Day", "institution": "JALA Academy"}';
+        
+        // Parse to JS Object
+        const jsonObj = JSON.parse(jsonStr);
+        
+        // Access using Dot Notation
+        document.getElementById("json-display").innerHTML = `
+            <p><strong>Course:</strong> ${jsonObj.course}</p>
+            <p><strong>Duration:</strong> ${jsonObj.duration}</p>
+            <p><strong>Institution:</strong> ${jsonObj.institution}</p>
+        `;
+    </script>
+</body>
+</html>

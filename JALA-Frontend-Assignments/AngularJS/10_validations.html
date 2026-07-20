@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="validationApp">
+<head>
+    <meta charset="UTF-8">
+    <title>AngularJS Form Validations</title>
+    <style>
+        body { font-family: sans-serif; margin: 40px; }
+        .input-group { margin-bottom: 15px; }
+        label { display: block; font-weight: bold; margin-bottom: 5px; }
+        input[type="text"], input[type="email"] { width: 100%; max-width: 400px; padding: 8px; border: 1px solid #ccc; border-radius: 4px; }
+        input[type="submit"] { background: #1a73e8; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; }
+        input[type="submit"]:disabled { background: #ccc; cursor: not-allowed; }
+        .error { color: #dc2626; font-size: 0.9rem; margin-top: 5px; }
+    </style>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body ng-controller="ValCtrl">
+    <h2>AngularJS Form validation</h2>
+    <form name="regForm" ng-submit="submitForm()" novalidate style="border: 1px solid #ccc; padding:25px; border-radius:8px; max-width:500px;">
+        <div class="input-group">
+            <label>Name (Required)</label>
+            <input type="text" name="name" ng-model="user.name" required>
+            <div class="error" ng-show="regForm.name.$touched && regForm.name.$invalid">Name is required.</div>
+        </div>
+        
+        <div class="input-group">
+            <label>Email (Required / Valid Email format)</label>
+            <input type="email" name="email" ng-model="user.email" required>
+            <div class="error" ng-show="regForm.email.$touched && regForm.email.$invalid">Enter a valid email address.</div>
+        </div>
+        
+        <div class="input-group">
+            <label>Custom Field (Must be 'JALA' code)</label>
+            <input type="text" name="code" ng-model="user.code" jala-validator>
+            <div class="error" ng-show="regForm.code.$touched && regForm.code.$invalid">Custom code must match 'JALA'.</div>
+        </div>
+        
+        <input type="submit" value="Submit Form" ng-disabled="regForm.$invalid">
+    </form>
+    
+    <script>
+        angular.module("validationApp", [])
+        // Custom Validator directive
+        .directive("jalaValidator", function() {
+            return {
+                require: 'ngModel',
+                link: function(scope, element, attrs, ctrl) {
+                    ctrl.$validators.jalaValidator = function(modelValue, viewValue) {
+                        if (ctrl.$isEmpty(modelValue)) {
+                            return true;
+                        }
+                        return viewValue === 'JALA';
+                    };
+                }
+            };
+        })
+        .controller("ValCtrl", function($scope) {
+            $scope.user = {};
+            $scope.submitForm = function() {
+                alert("Successfully validated and submitted! Name: " + $scope.user.name);
+            };
+        });
+    </script>
+</body>
+</html>

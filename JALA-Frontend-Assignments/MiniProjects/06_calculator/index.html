@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Calculator</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background: #e5e7eb; display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+        .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+        .calc-screen { grid-column: span 4; background: #1f2937; color: #10b981; font-size: 2rem; text-align: right; padding: 15px; border-radius: 8px; font-family: monospace; min-height: 70px; }
+    </style>
+</head>
+<body>
+    <div class="card p-3 shadow-lg" style="width: 320px; background: #111827;">
+        <div class="calc-screen mb-3" id="screen">0</div>
+        
+        <div class="calc-grid">
+            <button class="btn btn-secondary py-3" onclick="clearScreen()">C</button>
+            <button class="btn btn-secondary py-3" onclick="appendOperator('/')">/</button>
+            <button class="btn btn-secondary py-3" onclick="appendOperator('*')">*</button>
+            <button class="btn btn-danger py-3" onclick="backspace()">DEL</button>
+            
+            <button class="btn btn-light py-3" onclick="appendNumber('7')">7</button>
+            <button class="btn btn-light py-3" onclick="appendNumber('8')">8</button>
+            <button class="btn btn-light py-3" onclick="appendNumber('9')">9</button>
+            <button class="btn btn-warning py-3" onclick="appendOperator('-')">-</button>
+            
+            <button class="btn btn-light py-3" onclick="appendNumber('4')">4</button>
+            <button class="btn btn-light py-3" onclick="appendNumber('5')">5</button>
+            <button class="btn btn-light py-3" onclick="appendNumber('6')">6</button>
+            <button class="btn btn-warning py-3" onclick="appendOperator('+')">+</button>
+            
+            <button class="btn btn-light py-3" onclick="appendNumber('1')">1</button>
+            <button class="btn btn-light py-3" onclick="appendNumber('2')">2</button>
+            <button class="btn btn-light py-3" onclick="appendNumber('3')">3</button>
+            <button class="btn btn-primary py-3" style="grid-row: span 2; display: flex; align-items: center; justify-content: center;" onclick="evaluateCalc()">=</button>
+            
+            <button class="btn btn-light py-3" style="grid-column: span 2;" onclick="appendNumber('0')">0</button>
+            <button class="btn btn-light py-3" onclick="appendNumber('.')">.</button>
+        </div>
+    </div>
+    
+    <script>
+        const screen = document.getElementById("screen");
+        let currentExpr = "";
+        
+        function clearScreen() {
+            currentExpr = "";
+            screen.innerText = "0";
+        }
+        
+        function appendNumber(num) {
+            if (currentExpr === "0" && num !== ".") currentExpr = "";
+            currentExpr += num;
+            screen.innerText = currentExpr;
+        }
+        
+        function appendOperator(op) {
+            if (currentExpr === "") return;
+            const lastChar = currentExpr.slice(-1);
+            if (['+', '-', '*', '/'].includes(lastChar)) {
+                currentExpr = currentExpr.slice(0, -1);
+            }
+            currentExpr += op;
+            screen.innerText = currentExpr;
+        }
+        
+        function backspace() {
+            currentExpr = currentExpr.slice(0, -1);
+            screen.innerText = currentExpr === "" ? "0" : currentExpr;
+        }
+        
+        function evaluateCalc() {
+            if (currentExpr === "") return;
+            try {
+                // Safely evaluate expressions
+                const result = eval(currentExpr);
+                screen.innerText = result;
+                currentExpr = result.toString();
+            } catch (e) {
+                screen.innerText = "Error";
+                currentExpr = "";
+            }
+        }
+    </script>
+</body>
+</html>

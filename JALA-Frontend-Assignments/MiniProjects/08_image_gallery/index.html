@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Lightbox Gallery</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background: #fafafa; }
+        .gallery-img { cursor: pointer; transition: transform 0.2s ease; border-radius: 8px; overflow: hidden; height: 200px; object-fit: cover; width: 100%; }
+        .gallery-img:hover { transform: scale(1.03); }
+    </style>
+</head>
+<body class="bg-light">
+    <div class="container my-5">
+        <h2 class="text-center mb-4">Responsive Lightbox Gallery</h2>
+        
+        <div class="row g-3">
+            <div class="col-6 col-md-4 col-lg-3">
+                <img src="https://picsum.photos/600/400?random=11" class="gallery-img" onclick="showLightbox(this.src)" alt="Image 1">
+            </div>
+            <div class="col-6 col-md-4 col-lg-3">
+                <img src="https://picsum.photos/600/400?random=12" class="gallery-img" onclick="showLightbox(this.src)" alt="Image 2">
+            </div>
+            <div class="col-6 col-md-4 col-lg-3">
+                <img src="https://picsum.photos/600/400?random=13" class="gallery-img" onclick="showLightbox(this.src)" alt="Image 3">
+            </div>
+            <div class="col-6 col-md-4 col-lg-3">
+                <img src="https://picsum.photos/600/400?random=14" class="gallery-img" onclick="showLightbox(this.src)" alt="Image 4">
+            </div>
+        </div>
+    </div>
+    
+    <!-- Lightbox Modal container -->
+    <div class="modal fade" id="lightboxModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content bg-transparent border-0">
+                <div class="modal-body text-center p-0">
+                    <img id="lightbox-img" class="img-fluid rounded" src="" alt="Zoomed view">
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const modal = new bootstrap.Modal(document.getElementById('lightboxModal'));
+        function showLightbox(src) {
+            document.getElementById("lightbox-img").src = src;
+            modal.show();
+        }
+    </script>
+</body>
+</html>

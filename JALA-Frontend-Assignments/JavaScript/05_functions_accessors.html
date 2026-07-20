@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>JS Functions, Call & Apply, Accessors</title>
+    <style>
+        body { font-family: sans-serif; margin: 40px; }
+        button { padding: 8px 15px; margin-right: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h2>Call/Apply Functions & Counter Accessors</h2>
+    
+    <h3>1. Call and Apply Invocations</h3>
+    <div id="call-apply-output"></div>
+    
+    <hr>
+    
+    <h3>2. State Counter (Standard)</h3>
+    <p>Value: <strong id="counter-val">0</strong></p>
+    <button onclick="incrementCounter()">Click to Count</button>
+    
+    <hr>
+    
+    <h3>3. Object Accessor Counter (Getter & Setter)</h3>
+    <p>Value: <strong id="accessor-counter-val">10</strong></p>
+    <button onclick="stepAccessorCounter()">Increment Accessor Counter</button>
+    
+    <script>
+        // Call & Apply Demonstration
+        const studentInfo = {
+            introduce: function(course, level) {
+                return `Name: ${this.name}, Course: ${course}, Level: ${level}`;
+            }
+        };
+        
+        const s1 = { name: "Alice" };
+        const s2 = { name: "Bob" };
+        
+        // Call passes arguments individually
+        const callResult = studentInfo.introduce.call(s1, "React JS", "Intermediate");
+        // Apply passes arguments as array
+        const applyResult = studentInfo.introduce.apply(s2, ["Node JS", "Advanced"]);
+        
+        document.getElementById("call-apply-output").innerHTML = `
+            <p><strong>Call Result:</strong> ${callResult}</p>
+            <p><strong>Apply Result:</strong> ${applyResult}</p>
+        `;
+        
+        // Standard Counter
+        let count = 0;
+        function incrementCounter() {
+            count++;
+            document.getElementById("counter-val").innerText = count;
+        }
+        
+        // Getter/Setter Counter Object
+        const counterObj = {
+            internalVal: 10,
+            get val() {
+                return this.internalVal;
+            },
+            set val(newValue) {
+                this.internalVal = newValue;
+            }
+        };
+        
+        function stepAccessorCounter() {
+            counterObj.val = counterObj.val + 1; // Setter & Getter accessed
+            document.getElementById("accessor-counter-val").innerText = counterObj.val;
+        }
+    </script>
+</body>
+</html>

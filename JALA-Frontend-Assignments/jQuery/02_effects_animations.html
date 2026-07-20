@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>jQuery Effects & Custom Animations</title>
+    <style>
+        body { font-family: sans-serif; margin: 40px; }
+        .box { width: 100px; height: 100px; background: #9333ea; border-radius: 8px; margin: 20px 0; position: relative; }
+        button { padding: 8px 15px; margin-right: 5px; cursor: pointer; }
+    </style>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <h2>jQuery Effects Showcase</h2>
+    
+    <button id="btn-toggle">Slide Toggle Box</button>
+    <button id="btn-fade">Fade Out/In Box</button>
+    <button id="btn-animate">Custom Animate (Slide Right)</button>
+    
+    <div class="box" id="animated-box"></div>
+    
+    <script>
+        $(document).ready(function() {
+            // Slide toggle
+            $("#btn-toggle").click(function() {
+                $("#animated-box").slideToggle();
+            });
+            
+            // Fade out then fade in
+            $("#btn-fade").click(function() {
+                $("#animated-box").fadeOut(500).fadeIn(500);
+            });
+            
+            // Custom CSS properties animation
+            $("#btn-animate").click(function() {
+                $("#animated-box").animate({
+                    left: '+=150px',
+                    opacity: '0.5',
+                    width: '150px'
+                }, 800).animate({
+                    left: '0px',
+                    opacity: '1.0',
+                    width: '100px'
+                }, 800);
+            });
+        });
+    </script>
+</body>
+</html>

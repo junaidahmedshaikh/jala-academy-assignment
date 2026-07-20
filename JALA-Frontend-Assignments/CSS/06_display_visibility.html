@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CSS Display vs Visibility</title>
+    <link rel="stylesheet" href="06_display_visibility.css">
+</head>
+<body>
+    <div class="container">
+        <h2>CSS Display & Visibility Demonstration</h2>
+        
+        <div class="element normal">1. Normal Element</div>
+        
+        <!-- display: none hides the element and removes it from the layout flow -->
+        <div class="element hidden-display">2. Display None (Layout Removed)</div>
+        
+        <div class="element normal">3. Normal Element</div>
+        
+        <!-- visibility: hidden hides the element but leaves its layout space empty -->
+        <div class="element hidden-visibility">4. Visibility Hidden (Space Preserved)</div>
+        
+        <div class="element normal">5. Normal Element</div>
+        
+        <div class="inline-box">Inline Box 1</div>
+        <div class="inline-box">Inline Box 2</div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="directiveApp">
+<head>
+    <meta charset="UTF-8">
+    <title>AngularJS ng-model & directives</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body style="font-family: sans-serif; margin: 40px;" ng-controller="DirCtrl" ng-init="initCourses()">
+    <h2>Data binding & Loop Directives</h2>
+    
+    <div style="padding: 20px; border: 1px solid #ccc; max-width: 650px; border-radius: 8px;">
+        <label><strong>ng-model:</strong> Type to test dynamic binding:</label><br>
+        <input type="text" ng-model="userText" style="padding: 8px; width: 60%; margin: 10px 0;"><br>
+        <p>Output: <strong>{{ userText }}</strong></p>
+        
+        <hr>
+        
+        <h4>ng-repeat: Course List</h4>
+        <ul>
+            <li ng-repeat="course in courses">{{ course }}</li>
+        </ul>
+        
+        <hr>
+        
+        <h4>ng-include: Including external snippets</h4>
+        <!-- Including mock header local snippet -->
+        <div ng-include="'header.html'"></div>
+    </div>
+    
+    <script>
+        angular.module("directiveApp", [])
+        .controller("DirCtrl", function($scope) {
+            $scope.userText = "Default values";
+            $scope.initCourses = function() {
+                $scope.courses = ["Full Stack Web", "QA Manual Testing", "Test Automation Pro"];
+            };
+        });
+    </script>
+</body>
+</html>

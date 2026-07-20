@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="httpApp">
+<head>
+    <meta charset="UTF-8">
+    <title>AngularJS $http Services</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body style="font-family: sans-serif; margin: 40px;" ng-controller="HttpCtrl">
+    <h2>AngularJS $http REST calls</h2>
+    <p>Click the button below to trigger get request.</p>
+    
+    <button ng-click="fetchData()" style="padding: 10px 15px; cursor: pointer;">Fetch JSON Data</button>
+    
+    <div style="border: 1px solid #ccc; padding:20px; border-radius:8px; margin-top:20px; max-width:600px;" ng-show="responseReceived">
+        <h4>HTTP Response Metadata</h4>
+        <p>HTTP Status: <strong style="color:green;">{{ respStatus }}</strong></p>
+        <p>User Name: <strong>{{ respData.name }}</strong></p>
+        <p>User Email: <strong>{{ respData.email }}</strong></p>
+    </div>
+    
+    <script>
+        angular.module("httpApp", [])
+        .controller("HttpCtrl", function($scope, $http) {
+            $scope.responseReceived = false;
+            
+            $scope.fetchData = function() {
+                $http.get("https://jsonplaceholder.typicode.com/users/1")
+                .then(function(response) {
+                    $scope.respStatus = response.status;
+                    $scope.respData = response.data;
+                    $scope.responseReceived = true;
+                }, function(error) {
+                    alert("Error making HTTP request: " + error.statusText);
+                });
+            };
+        });
+    </script>
+</body>
+</html>

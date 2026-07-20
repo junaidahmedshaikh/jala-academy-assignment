@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="tableApp">
+<head>
+    <meta charset="UTF-8">
+    <title>AngularJS JSON and Tables</title>
+    <style>
+        body { font-family: sans-serif; margin: 40px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { border: 1px solid #ccc; padding: 10px; text-align: left; }
+        th { background: #333; color: white; }
+        .odd-row { background-color: #f9fafb; }
+        .even-row { background-color: #f1f5f9; }
+    </style>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body ng-controller="TableCtrl" ng-init="loadData()">
+    <h2>AngularJS JSON File Tables Loader</h2>
+    <p>Data loaded from external JSON file using $http service, showing $index, $odd, and $even styling.</p>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>Index</th>
+                <th>Odd/Even</th>
+                <th>ID</th>
+                <th>Name</th>
+                <th>City</th>
+                <th>Rating</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr ng-repeat="student in students" ng-class="{'odd-row': $odd, 'even-row': $even}">
+                <td>{{ $index + 1 }}</td>
+                <td>{{ $odd ? 'Odd Row' : 'Even Row' }}</td>
+                <td>{{ student.id }}</td>
+                <td>{{ student.name }}</td>
+                <td>{{ student.city }}</td>
+                <td>{{ student.rating }}</td>
+            </tr>
+        </tbody>
+    </table>
+    
+    <script>
+        angular.module("tableApp", [])
+        .controller("TableCtrl", function($scope, $http) {
+            $scope.loadData = function() {
+                // Fetch data from local data.json file
+                $http.get("data.json").then(function(response) {
+                    $scope.students = response.data;
+                });
+            };
+        });
+    </script>
+</body>
+</html>

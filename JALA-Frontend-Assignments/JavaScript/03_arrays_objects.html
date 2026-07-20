@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>JS Arrays and Objects</title>
+    <style>
+        body { font-family: sans-serif; margin: 40px; }
+        button { background: #1a73e8; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h2>JavaScript Arrays & Objects</h2>
+    
+    <h3>Fruit Sorter (Array Sorting)</h3>
+    <p>Fruits List: <strong id="fruits">Apple, Orange, Banana, Mango</strong></p>
+    <button onclick="sortFruits()">Sort Descending</button>
+    <p>Sorted Result: <strong id="sorted-result">-</strong></p>
+    
+    <hr>
+    
+    <h3>Object Property Access Demo</h3>
+    <div id="object-access"></div>
+    
+    <script>
+        // Array Sorting logic
+        const fruits = ["Apple", "Orange", "Banana", "Mango"];
+        function sortFruits() {
+            // Sort in descending order
+            const sorted = [...fruits].sort((a, b) => b.localeCompare(a));
+            document.getElementById("sorted-result").innerText = sorted.join(", ");
+        }
+
+        // Object declaration
+        const person = {
+            firstname: "Junaid",
+            lastname: "Shaikh"
+        };
+        
+        // 2 Access Methods
+        const way1 = person.firstname + " " + person.lastname; // Dot Notation
+        const way2 = person["firstname"] + " " + person["lastname"]; // Bracket Notation
+        
+        document.getElementById("object-access").innerHTML = `
+            <p><strong>Way 1 (Dot Notation):</strong> ${way1}</p>
+            <p><strong>Way 2 (Bracket Notation):</strong> ${way2}</p>
+        `;
+    </script>
+</body>
+</html>

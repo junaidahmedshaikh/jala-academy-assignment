@@ -1,0 +1,46 @@
+/*
+   CSS Display & Visibility Assignment
+   Demonstrates visibility: hidden/visible and display: none/inline/block.
+*/
+
+body {
+    background: #f3f4f6;
+    font-family: sans-serif;
+    padding: 40px;
+}
+
+.container {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.element {
+    background: #3b82f6;
+    color: white;
+    padding: 15px;
+    margin: 10px 0;
+    text-align: center;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.hidden-display {
+    display: none;
+}
+
+.hidden-visibility {
+    visibility: hidden;
+}
+
+.inline-box {
+    display: inline-block;
+    background: #e2e8f0;
+    color: #475569;
+    padding: 10px 20px;
+    margin: 5px;
+    font-weight: bold;
+    border-radius: 4px;
+}

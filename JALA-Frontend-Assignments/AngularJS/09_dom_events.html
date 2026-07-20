@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="domApp">
+<head>
+    <meta charset="UTF-8">
+    <title>AngularJS DOM Events</title>
+    <style>
+        body { font-family: sans-serif; margin: 40px; }
+        .box { background: #dcfce7; padding: 20px; border-radius: 6px; border: 1px solid #86efac; color: #166534; margin: 10px 0; }
+        .interactive-area { padding: 40px; background: #f3f4f6; text-align: center; border: 2px dashed #9ca3af; margin-top: 20px; }
+    </style>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body ng-controller="DomCtrl">
+    <h2>AngularJS DOM Visibilities & Events</h2>
+    
+    <div style="border: 1px solid #ccc; padding:20px; max-width:600px; border-radius: 8px;">
+        <label><input type="checkbox" ng-model="showContent"> Toggle Visibility (ng-show/ng-hide)</label>
+        
+        <div class="box" ng-show="showContent">This box is visible using ng-show!</div>
+        <div class="box" ng-hide="showContent" style="background:#fee2e2; border-color:#fca5a5; color:#991b1b;">This box is hidden using ng-hide!</div>
+        
+        <hr>
+        
+        <button ng-click="clickAction()" ng-disabled="btnDisabled" style="padding: 10px 15px; cursor: pointer;">
+            {{ btnDisabled ? 'Disabled Button' : 'Click Me to Disable' }}
+        </button>
+        
+        <div class="interactive-area" ng-mousemove="moveAction($event)">
+            Move cursor over this area. Coordinates: X = {{ xCoord }}, Y = {{ yCoord }}
+        </div>
+    </div>
+    
+    <script>
+        angular.module("domApp", [])
+        .controller("DomCtrl", function($scope) {
+            $scope.showContent = true;
+            $scope.btnDisabled = false;
+            $scope.xCoord = 0;
+            $scope.yCoord = 0;
+            
+            $scope.clickAction = function() {
+                alert("Button Clicked! Disabling button.");
+                $scope.btnDisabled = true;
+            };
+            
+            $scope.moveAction = function(event) {
+                $scope.xCoord = event.offsetX;
+                $scope.yCoord = event.offsetY;
+            };
+        });
+    </script>
+</body>
+</html>

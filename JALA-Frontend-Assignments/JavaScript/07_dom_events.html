@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>JS DOM & Events</title>
+    <style>
+        body { font-family: sans-serif; margin: 40px; text-align: center; }
+        button { background: #10b981; color: white; border: none; padding: 12px 24px; font-weight: bold; border-radius: 6px; cursor: pointer; font-size: 1.1rem; }
+        #date-box { margin-top: 20px; font-size: 1.2rem; font-weight: bold; color: #374151; }
+    </style>
+</head>
+<body>
+    <h2>Event Listener (Date & Time Display)</h2>
+    <p>Click the button below to retrieve the client's current Date and Time.</p>
+    
+    <button id="event-btn">Get Date & Time</button>
+    <div id="date-box"></div>
+    
+    <script>
+        const btn = document.getElementById("event-btn");
+        // Add click event listener
+        btn.addEventListener("click", function() {
+            const currentDatetime = new Date();
+            document.getElementById("date-box").innerText = currentDatetime.toString();
+        });
+    </script>
+</body>
+</html>

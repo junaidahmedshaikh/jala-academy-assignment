@@ -1,0 +1,44 @@
+/*
+   CSS Responsive Layouts & Media Queries
+   Defines breakpoints to customize layouts for mobile screens.
+*/
+
+/* Base Desktop Styling */
+body {
+    background: #e2e8f0;
+    font-family: sans-serif;
+    padding: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.responsive-card {
+    background: #ffffff;
+    border-left: 8px solid #4f46e5;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    max-width: 600px;
+    transition: all 0.3s ease;
+}
+
+/* Media Query for Mobile (max-width: 600px) */
+@media (max-width: 600px) {
+    body {
+        background: #fdf2f8; /* Soft pink bg for mobile indicator */
+        padding: 10px;
+    }
+    
+    .responsive-card {
+        border-left: none;
+        border-top: 8px solid #db2777; /* Top border switch */
+        padding: 20px;
+    }
+    
+    h1 {
+        font-size: 1.5rem;
+    }
+}

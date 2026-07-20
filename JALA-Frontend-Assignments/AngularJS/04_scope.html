@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="scopeApp">
+<head>
+    <meta charset="UTF-8">
+    <title>AngularJS Scope vs rootScope</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body style="font-family: sans-serif; margin: 40px;">
+    <h2>$scope vs $rootScope</h2>
+    <p>rootScope is accessible across all controller blocks, whereas scope variables are isolated to their controller definitions.</p>
+    
+    <div ng-controller="CtrlOne" style="border: 1px solid #ccc; padding: 20px; margin-bottom: 20px;">
+        <h3>Controller One</h3>
+        <p>Scope Variable: {{ scopeVar }}</p>
+        <p>RootScope Variable: {{ rootVar }}</p>
+    </div>
+    
+    <div ng-controller="CtrlTwo" style="border: 1px solid #ccc; padding: 20px;">
+        <h3>Controller Two</h3>
+        <p>Scope Variable: {{ scopeVar }} (Will be empty because it is isolated to Controller 1)</p>
+        <p>RootScope Variable: {{ rootVar }}</p>
+    </div>
+    
+    <script>
+        angular.module("scopeApp", [])
+        .run(function($rootScope) {
+            $rootScope.rootVar = "Accessible Everywhere (rootScope)";
+        })
+        .controller("CtrlOne", function($scope) {
+            $scope.scopeVar = "Isolated to Controller One ($scope)";
+        })
+        .controller("CtrlTwo", function($scope) {
+            // scopeVar is empty here
+        });
+    </script>
+</body>
+</html>

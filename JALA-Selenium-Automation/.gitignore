@@ -1,0 +1,17 @@
+# Java ignores
+target/
+*.class
+
+# Log files
+*.log
+
+# Reports and screenshots outputs
+reports/ExtentReport.html
+screenshots/*.png
+
+# IDE folders
+.idea/
+*.iml
+.classpath
+.project
+.settings/

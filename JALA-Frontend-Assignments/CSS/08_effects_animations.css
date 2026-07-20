@@ -1,0 +1,72 @@
+/*
+   CSS Transitions and Animations Assignment
+   Demonstrates Shadow hover transitions and Keyframe animations.
+*/
+
+body {
+    background: #f1f5f9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    font-family: sans-serif;
+}
+
+.effects-container {
+    background: white;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    text-align: center;
+    max-width: 500px;
+}
+
+.shadow-box {
+    background: #3b82f6;
+    color: white;
+    font-weight: bold;
+    padding: 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    /* Transition setup */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    margin: 30px 0;
+}
+
+/* Hover effect */
+.shadow-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 20px rgba(59, 130, 246, 0.4);
+}
+
+/* Custom Animation pulse */
+.pulse-circle {
+    width: 60px;
+    height: 60px;
+    background: #ec4899;
+    border-radius: 50%;
+    margin: 20px auto;
+    /* Keyframe animation config */
+    animation-name: pulse-effect;
+    animation-duration: 2s;
+    animation-iteration-count: infinite;
+    animation-timing-function: ease-in-out;
+}
+
+@keyframes pulse-effect {
+    0% {
+        transform: scale(0.9);
+        opacity: 0.7;
+    }
+    50% {
+        transform: scale(1.1);
+        opacity: 1;
+        box-shadow: 0 0 15px rgba(236, 72, 153, 0.6);
+    }
+    100% {
+        transform: scale(0.9);
+        opacity: 0.7;
+    }
+}

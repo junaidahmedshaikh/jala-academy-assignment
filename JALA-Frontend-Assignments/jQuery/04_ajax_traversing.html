@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>jQuery AJAX, Traversing & Chaining</title>
+    <style>
+        body { font-family: sans-serif; margin: 40px; }
+        .output-box { background: #f1f5f9; padding: 20px; border-radius: 6px; margin: 15px 0; border: 1px solid #cbd5e1; }
+        .styled { color: red; font-size: 1.25rem; font-weight: bold; }
+    </style>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <h2>AJAX Request & Traversing</h2>
+    
+    <button id="btn-ajax">Load API User Details</button>
+    <button id="btn-chain">Chaining Demo</button>
+    
+    <div class="output-box" id="parent-node">
+        <p id="child-node">Target text placeholder.</p>
+    </div>
+    
+    <script>
+        $(document).ready(function() {
+            // AJAX implementation (using standard public endpoint)
+            $("#btn-ajax").click(function() {
+                $.ajax({
+                    url: "https://jsonplaceholder.typicode.com/users/1",
+                    type: "GET",
+                    success: function(data) {
+                        // DOM traversing (parent -> children -> target) and insertion
+                        $("#parent-node").find("#child-node").html(`Name: ${data.name}, Email: ${data.email}`);
+                    },
+                    error: function() {
+                        alert("Error loading AJAX data.");
+                    }
+                });
+            });
+            
+            // Chaining animations/css
+            $("#btn-chain").click(function() {
+                $("#child-node")
+                    .css("color", "blue")
+                    .slideUp(200)
+                    .slideDown(200)
+                    .animate({ fontSize: '1.5rem' }, 200)
+                    .animate({ fontSize: '1rem' }, 200);
+            });
+        });
+    </script>
+</body>
+</html>

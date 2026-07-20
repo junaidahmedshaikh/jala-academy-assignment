@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Media & Audio/Video</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #fafafa; margin: 40px; text-align: center; }
+        .container { max-width: 600px; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); margin: 0 auto; }
+        audio, video { width: 100%; border-radius: 8px; margin-top: 15px; }
+        marquee { background: #1a73e8; color: white; padding: 10px; font-weight: bold; border-radius: 6px; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <marquee behavior="scroll" direction="left">Welcome to JALA Academy Front-End Assignment Hub! Seeding Complete Solutions.</marquee>
+        
+        <h2>HTML5 Video & Audio Elements</h2>
+        
+        <h3>Audio Player</h3>
+        <audio controls>
+            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+        </audio>
+        
+        <hr>
+        
+        <h3>Video Player</h3>
+        <video controls poster="https://picsum.photos/600/340">
+            <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4" type="video/mp4">
+            Your browser does not support the video element.
+        </video>
+    </div>
+</body>
+</html>

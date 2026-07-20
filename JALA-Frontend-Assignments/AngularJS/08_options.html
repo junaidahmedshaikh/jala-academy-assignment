@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="optionsApp">
+<head>
+    <meta charset="UTF-8">
+    <title>AngularJS ng-options vs ng-repeat</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body style="font-family: sans-serif; margin: 40px;" ng-controller="OptCtrl">
+    <h2>ng-options vs ng-repeat dropdown selection</h2>
+    
+    <div style="border:1px solid #ccc; padding:20px; border-radius:8px; max-width:550px;">
+        <!-- Option 1: using ng-options (Optimized for bindings to objects) -->
+        <label>1. Select via ng-options:</label><br>
+        <select ng-model="selectedCityOpt" ng-options="city.name for city in cities" style="padding: 8px; width: 60%; margin: 10px 0;">
+            <option value="">-- Choose City --</option>
+        </select>
+        <p>Selected Object: <strong>{{ selectedCityOpt | json }}</strong></p>
+        
+        <hr>
+        
+        <!-- Option 2: using ng-repeat -->
+        <label>2. Select via ng-repeat:</label><br>
+        <select ng-model="selectedCityRepeat" style="padding: 8px; width: 60%; margin: 10px 0;">
+            <option value="">-- Choose City --</option>
+            <option ng-repeat="city in cities" value="{{ city.code }}">{{ city.name }}</option>
+        </select>
+        <p>Selected Value: <strong>{{ selectedCityRepeat }}</strong></p>
+    </div>
+    
+    <script>
+        angular.module("optionsApp", [])
+        .controller("OptCtrl", function($scope) {
+            $scope.cities = [
+                {code: "LDN", name: "London"},
+                {code: "ROM", name: "Rome"},
+                {code: "SJS", name: "San Jose"}
+            ];
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semantic HTML Layout</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; padding: 0; background: #f0f2f5; }
+        header { background: #1a73e8; color: white; padding: 20px; text-align: center; }
+        nav { background: #333; padding: 10px; text-align: center; }
+        nav a { color: white; text-decoration: none; margin: 0 15px; font-weight: bold; }
+        .main-container { max-width: 1000px; margin: 20px auto; display: flex; gap: 20px; padding: 0 10px; }
+        article { flex: 3; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+        aside { flex: 1; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); height: fit-content; }
+        footer { background: #202124; color: #aaa; text-align: center; padding: 15px; margin-top: 40px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>JALA Academy Portal</h1>
+        <p>Showcasing HTML5 Semantic Layout Elements</p>
+    </header>
+    
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">Courses</a>
+        <a href="#">About Us</a>
+        <a href="#">Contact</a>
+    </nav>
+    
+    <div class="main-container">
+        <article>
+            <h2>Understanding Semantic Web Elements</h2>
+            <p>Semantic HTML introduces tags that clearly describe their meaning in a human- and machine-readable way. Tags like <code>&lt;article&gt;</code>, <code>&lt;aside&gt;</code>, and <code>&lt;nav&gt;</code> replace general divs, improving web accessibility and search engine optimization (SEO).</p>
+        </article>
+        
+        <aside>
+            <h3>Quick Links</h3>
+            <p>Read about MERN Stack, Full Stack Web Development, and Automation testing on JALA portal.</p>
+        </aside>
+    </div>
+    
+    <footer>
+        <p>&copy; 2026 JALA Academy. All rights reserved.</p>
+    </footer>
+</body>
+</html>

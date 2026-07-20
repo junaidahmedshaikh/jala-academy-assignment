@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="externalApp">
+<head>
+    <meta charset="UTF-8">
+    <title>AngularJS Modules & External Controllers</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <script src="app.js"></script>
+    <script src="controller.js"></script>
+</head>
+<body style="font-family: sans-serif; margin: 40px;">
+    <h2>AngularJS Module, Directive & External Script Import</h2>
+    
+    <div ng-controller="ExternalController" style="padding: 20px; border: 1px solid #ccc; border-radius: 8px; max-width: 600px;">
+        <p><strong>Controller message:</strong> {{ message }}</p>
+        <p><strong>Load status:</strong> {{ status }}</p>
+        
+        <br>
+        <jala-banner></jala-banner>
+    </div>
+</body>
+</html>

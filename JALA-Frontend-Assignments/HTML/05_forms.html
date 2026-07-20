@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Forms</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #fafafa; margin: 40px; }
+        .container { max-width: 500px; background: white; padding: 35px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); margin: 0 auto; }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; font-weight: bold; margin-bottom: 8px; color: #333; }
+        input[type="text"], input[type="email"], select { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box; }
+        input[type="submit"] { background: #1a73e8; color: white; border: none; padding: 12px 20px; border-radius: 6px; cursor: pointer; width: 100%; font-weight: bold; }
+        input[type="submit"]:hover { background: #1557b0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>HTML Form Elements</h2>
+        <form action="#" method="GET">
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name" required placeholder="Enter full name">
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" required placeholder="Enter email">
+            </div>
+            
+            <div class="form-group">
+                <label for="course">Select Course</label>
+                <select id="course" name="course">
+                    <option value="frontend">Front-End Developer</option>
+                    <option value="backend">Back-End Developer</option>
+                    <option value="automation">Test Automation</option>
+                </select>
+            </div>
+            
+            <input type="submit" value="Register Now">
+        </form>
+    </div>
+</body>
+</html>

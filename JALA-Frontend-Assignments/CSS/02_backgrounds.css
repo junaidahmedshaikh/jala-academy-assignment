@@ -1,0 +1,24 @@
+/*
+   CSS Backgrounds Assignment
+   Features: Background colors, background images (non-scroll/fixed), and specific background sizes.
+*/
+
+body {
+    background-image: url('https://picsum.photos/1920/1080');
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-position: center;
+    background-size: cover;
+    margin: 0;
+    padding: 40px;
+    font-family: sans-serif;
+}
+
+.content-block {
+    background: rgba(255, 255, 255, 0.95);
+    max-width: 700px;
+    margin: 40px auto;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}

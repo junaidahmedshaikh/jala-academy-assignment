@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>JS Loops (For-In)</title>
+    <style>
+        body { font-family: sans-serif; margin: 40px; }
+        ul { background: #f3f4f6; padding: 20px 40px; border-radius: 6px; }
+    </style>
+</head>
+<body>
+    <h2>JavaScript FOR/IN Loop</h2>
+    <p>Iterating through properties of a configuration object:</p>
+    <ul id="output"></ul>
+    
+    <script>
+        const config = {
+            appName: "JALA Portal",
+            version: "2.1.0",
+            developer: "Front-End Suite",
+            status: "Active"
+        };
+        
+        const outputList = document.getElementById("output");
+        
+        // Iterating over properties using FOR/IN
+        for (let key in config) {
+            outputList.innerHTML += `<li><strong>${key}:</strong> ${config[key]}</li>`;
+        }
+    </script>
+</body>
+</html>

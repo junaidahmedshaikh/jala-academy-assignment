@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Tables</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #fafafa; margin: 40px; }
+        .container { max-width: 700px; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); margin: 0 auto; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #1a73e8; color: white; }
+        tr:nth-child(even) { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>HTML Table Structure</h2>
+        <p>A tabular layout representing course enrollments and duration details.</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Course Code</th>
+                    <th>Course Title</th>
+                    <th>Duration</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>FE-101</td>
+                    <td>HTML5 & CSS3 Basics</td>
+                    <td>2 Days</td>
+                </tr>
+                <tr>
+                    <td>JS-201</td>
+                    <td>ES6 JavaScript Development</td>
+                    <td>5 Days</td>
+                </tr>
+                <tr>
+                    <td>BS-301</td>
+                    <td>Responsive UI with Bootstrap 5</td>
+                    <td>3 Days</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

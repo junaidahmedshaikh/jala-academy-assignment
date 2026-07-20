@@ -1,0 +1,45 @@
+/*
+   CSS Typography Assignment
+   Covers: Font-style, font-size, font-family, colors and text alignment.
+*/
+
+body {
+    background: #f8fafc;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.typography-container {
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    max-width: 500px;
+}
+
+.header-main {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 2.5rem;
+    color: #0f172a;
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.para-italic {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    color: #475569;
+    line-height: 1.6;
+}
+
+.para-bold {
+    font-family: 'Lucida Sans', sans-serif;
+    font-weight: bold;
+    font-size: 1rem;
+    color: #0284c7;
+    text-align: center;
+}

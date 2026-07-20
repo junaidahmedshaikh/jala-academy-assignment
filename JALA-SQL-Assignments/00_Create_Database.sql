@@ -1,0 +1,4 @@
+-- 00_Create_Database.sql
+
+CREATE DATABASE IF NOT EXISTS JALA_SQL;
+USE JALA_SQL;

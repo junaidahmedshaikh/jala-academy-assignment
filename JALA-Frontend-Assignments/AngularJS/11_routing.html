@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="routingApp">
+<head>
+    <meta charset="UTF-8">
+    <title>AngularJS Routing SPA</title>
+    <style>
+        body { font-family: sans-serif; margin: 40px; }
+        .nav-links a { margin-right: 15px; text-decoration: none; color: #1a73e8; font-weight: bold; }
+        .view-frame { border: 1px solid #ccc; padding: 20px; border-radius: 8px; margin-top: 20px; max-width: 600px; }
+    </style>
+    <!-- Include Angular and Angular Route -->
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular-route.js"></script>
+</head>
+<body>
+    <h2>AngularJS Single Page Application routing</h2>
+    <div class="nav-links">
+        <a href="#/!">Home View</a>
+        <a href="#!about">About View</a>
+    </div>
+    
+    <div class="view-frame">
+        <!-- Route views rendering target -->
+        <div ng-view></div>
+    </div>
+    
+    <script>
+        angular.module("routingApp", ["ngRoute"])
+        .config(function($routeProvider) {
+            $routeProvider
+            .when("/", {
+                templateUrl: "01_home.html"
+            })
+            .when("/about", {
+                templateUrl: "02_about.html"
+            })
+            .otherwise({
+                redirectTo: "/"
+            });
+        });
+    </script>
+</body>
+</html>

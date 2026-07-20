@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="expressionApp">
+<head>
+    <meta charset="UTF-8">
+    <title>AngularJS Expression Evaluation</title>
+    <style>
+        body { font-family: sans-serif; margin: 40px; }
+        .box { padding: 30px; border: 1px solid #ccc; max-width: 500px; border-radius: 8px; transition: background 0.3s ease; }
+    </style>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body ng-controller="ExprCtrl">
+    <h2>AngularJS Expressions Evaluation & Background Switch</h2>
+    
+    <div class="box" ng-style="{'background-color': colorInput}">
+        <p>1. Math Expression Evaluation: {{ 15 * 3 + 5 }}</p>
+        <p>2. String concatenation: {{ "Welcome to " + name }}</p>
+        
+        <br>
+        <label>Type color (e.g. 'pink', 'lightblue', '#ffeedd'):</label><br><br>
+        <input type="text" ng-model="colorInput" placeholder="Enter background color" style="padding: 8px; width: 80%;">
+    </div>
+    
+    <script>
+        const app = angular.module("expressionApp", []);
+        app.controller("ExprCtrl", function($scope) {
+            $scope.name = "JALA AngularJS Basics";
+            $scope.colorInput = "#ffffff";
+        });
+    </script>
+</body>
+</html>

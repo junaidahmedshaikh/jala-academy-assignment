@@ -1,0 +1,9 @@
+# System Files
+.DS_Store
+Thumbs.db
+
+# SQL Tools Local Settings
+.dbeaver/
+*.log
+*.bak
+*.tmp

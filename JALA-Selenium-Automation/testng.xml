@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="JALA Academy Test Suite" parallel="tests" thread-count="2">
+    
+    <listeners>
+        <listener class-name="reports.ExtentReportManager" />
+    </listeners>
+
+    <test name="Chrome Regression Execution">
+        <parameter name="browser" value="chrome" />
+        <classes>
+            <class name="login.LoginTests" />
+            <class name="employee.EmployeeTests" />
+            <class name="regression.RegressionTests" />
+        </classes>
+    </test>
+    
+    <test name="Firefox Smoke Execution">
+        <parameter name="browser" value="firefox" />
+        <classes>
+            <class name="smoke.SmokeTests" />
+        </classes>
+    </test>
+</suite>

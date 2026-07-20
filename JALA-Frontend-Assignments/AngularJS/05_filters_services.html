@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="serviceApp">
+<head>
+    <meta charset="UTF-8">
+    <title>AngularJS Filters & Services</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body style="font-family: sans-serif; margin: 40px;" ng-controller="SvcCtrl">
+    <h2>AngularJS Filters & Services</h2>
+    
+    <div style="border:1px solid #ccc; padding:20px; max-width:600px; border-radius: 8px;">
+        <h4>Filters Demonstration</h4>
+        <p>1. Uppercase: {{ "welcome to jala" | uppercase }}</p>
+        <p>2. Lowercase: {{ "WELCOME TO JALA" | lowercase }}</p>
+        <p>3. Number Formatting: {{ 12345.6789 | number:2 }}</p>
+        <p>4. Custom Filter (Reverse string): {{ "JALA Academy" | reverse }}</p>
+        
+        <hr>
+        
+        <h4>Built-in Services Demonstration</h4>
+        <p>Current URL Location: <strong>{{ pageUrl }}</strong></p>
+        <p>Timeout Status (After 2 seconds): <strong>{{ timeoutStatus }}</strong></p>
+        
+        <hr>
+        
+        <h4>Custom Service Demonstration</h4>
+        <p>Calculation via custom service (Add 15 + 25): <strong>{{ customSum }}</strong></p>
+    </div>
+    
+    <script>
+        angular.module("serviceApp", [])
+        
+        // Custom Filter definition
+        .filter("reverse", function() {
+            return function(input) {
+                input = input || '';
+                return input.split('').reverse().join('');
+            };
+        })
+        
+        // Custom Service definition
+        .service("calcService", function() {
+            this.add = function(a, b) {
+                return a + b;
+            };
+        })
+        
+        .controller("SvcCtrl", function($scope, $location, $timeout, calcService) {
+            $scope.pageUrl = $location.absUrl();
+            $scope.timeoutStatus = "Waiting...";
+            
+            $timeout(function() {
+                $scope.timeoutStatus = "Timeout triggered!";
+            }, 2000);
+            
+            $scope.customSum = calcService.add(15, 25);
+        });
+    </script>
+</body>
+</html>

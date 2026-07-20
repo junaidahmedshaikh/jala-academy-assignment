@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern To-Do Manager</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f7fafc; padding-top: 40px; }
+        .checked { text-decoration: line-through; color: #aaa; }
+    </style>
+</head>
+<body>
+    <div class="container" style="max-width: 500px;">
+        <div class="card p-4 shadow-sm bg-white">
+            <h3 class="text-center text-primary mb-4">Interactive To-Do List</h3>
+            
+            <div class="input-group mb-3">
+                <input type="text" id="task-input" class="form-control" placeholder="Add a new task...">
+                <button class="btn btn-primary" id="add-btn">Add Task</button>
+            </div>
+            
+            <ul class="list-group" id="todo-list">
+                <!-- Loaded from JS -->
+            </ul>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const list = document.getElementById("todo-list");
+            const input = document.getElementById("task-input");
+            const addBtn = document.getElementById("add-btn");
+            
+            let todos = JSON.parse(localStorage.getItem("todos")) || [];
+            
+            function render() {
+                list.innerHTML = "";
+                todos.forEach((todo, idx) => {
+                    const li = document.createElement("li");
+                    li.className = "list-group-item d-flex justify-content-between align-items-center";
+                    
+                    const span = document.createElement("span");
+                    span.className = todo.completed ? "checked" : "";
+                    span.innerText = todo.text;
+                    span.style.cursor = "pointer";
+                    span.addEventListener("click", () => {
+                        todos[idx].completed = !todos[idx].completed;
+                        save();
+                    });
+                    
+                    const deleteBtn = document.createElement("button");
+                    deleteBtn.className = "btn btn-danger btn-sm";
+                    deleteBtn.innerText = "Delete";
+                    deleteBtn.addEventListener("click", () => {
+                        todos.splice(idx, 1);
+                        save();
+                    });
+                    
+                    li.appendChild(span);
+                    li.appendChild(deleteBtn);
+                    list.appendChild(li);
+                });
+            }
+            
+            function save() {
+                localStorage.setItem("todos", JSON.stringify(todos));
+                render();
+            }
+            
+            addBtn.addEventListener("click", () => {
+                const text = input.value.trim();
+                if (text) {
+                    todos.push({ text, completed: false });
+                    input.value = "";
+                    save();
+                }
+            });
+            
+            input.addEventListener("keypress", (e) => {
+                if (e.key === "Enter") addBtn.click();
+            });
+            
+            render();
+        });
+    </script>
+</body>
+</html>

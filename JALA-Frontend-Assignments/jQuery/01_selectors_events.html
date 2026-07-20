@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>jQuery Selectors & Events</title>
+    <style>
+        body { font-family: sans-serif; margin: 40px; }
+        .target { background: #e2e8f0; padding: 20px; border-radius: 6px; margin: 15px 0; }
+        .highlight { background: #fef08a; border: 2px dashed #ca8a04; }
+    </style>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <h2>jQuery Selectors & Mouse Events</h2>
+    <p>Hover, click or input focus triggers styled feedback below.</p>
+    
+    <button id="trigger-btn">Highlight Box</button>
+    
+    <div class="target" id="box1">Box 1 Target</div>
+    
+    <input type="text" id="input-field" placeholder="Focus here to trigger focus event">
+    
+    <script>
+        $(document).ready(function() {
+            // Select by ID & click event
+            $("#trigger-btn").click(function() {
+                $("#box1").toggleClass("highlight");
+            });
+            
+            // Mouse events
+            $("#box1").mouseenter(function() {
+                $(this).text("Mouse Entered the Target Box!");
+            }).mouseleave(function() {
+                $(this).text("Mouse Left the Target Box.");
+            });
+            
+            // Input focus / blur events
+            $("#input-field").focus(function() {
+                $(this).css("border-color", "#1a73e8").css("background-color", "#eff6ff");
+            }).blur(function() {
+                $(this).css("border-color", "#ccc").css("background-color", "#fff");
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>jQuery DOM Manipulation</title>
+    <style>
+        body { font-family: sans-serif; margin: 40px; }
+        .container { background: #f8fafc; padding: 20px; border-radius: 8px; border: 1px solid #e2e8f0; }
+        .new-element { color: #15803d; font-weight: bold; }
+    </style>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <h2>jQuery DOM Modifier</h2>
+    
+    <button id="btn-add">Append Element</button>
+    <button id="btn-change">Modify Inner HTML</button>
+    <button id="btn-remove">Remove Appended Elements</button>
+    
+    <br><br>
+    
+    <div class="container" id="host">
+        <p id="target-text">Original HTML Text Node.</p>
+    </div>
+    
+    <script>
+        $(document).ready(function() {
+            // Append element to wrapper
+            $("#btn-add").click(function() {
+                $("#host").append("<p class='new-element'>Appended paragraph node.</p>");
+            });
+            
+            // Modify text
+            $("#btn-change").click(function() {
+                $("#target-text").html("<strong>Modified Text via jQuery .html() function!</strong>");
+            });
+            
+            // Remove newly appended items
+            $("#btn-remove").click(function() {
+                $(".new-element").remove();
+            });
+        });
+    </script>
+</body>
+</html>
